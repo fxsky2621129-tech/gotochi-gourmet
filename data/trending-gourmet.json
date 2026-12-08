@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-07T17:27:03+09:00",
+  "updated_at": "2026-12-08T19:59:20+09:00",
   "items": [
+    {
+      "title": "＜画像2 / 10＞インスタで話題！愛知の人気店が手掛ける、渾身のイチゴスイーツをご覧あれ!! - ウォーカープラス",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5TTVNKNXN6cU1TOWtZQjNydmsyYmpMWTNGZUdXdlk2Yk5Qc19qTmJRMlJjQXJxQ09tb0pBNUNNU3NDOTNrdE5iQmtUb3hDSnZqdlRKelBfY0xacjZlWjk4d2s5ZGNLYVAtUXQ4?oc=5",
+      "source": "ウォーカープラス",
+      "published": "2026-12-06T18:19:47Z",
+      "classification": "sns-article",
+      "genre": "sweets",
+      "prefecture": "愛知県",
+      "city": ""
+    },
     {
       "title": "SNSで話題！一枚1000円超えのシンプルクレープが最高に美味しすぎた...（きょん。） - エキスパート - Yahoo!ニュース",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUjVQMl8yS1hiQUE5eDRwM3hMNkdSUHdrcHB1VGVfSEdsWTBHVzA4cDBLNmFPUzcxcXZLQ2RrZks0TEw5cFMwZlB2VjhMa0xMY3hsTWxqcTFYRG9XSExuLW8zeHVEejl0RmFSeU9tdXAtWlNEdm9PZDB5cnVoT3AzUDdFams3SmVT?oc=5",
@@ -83,9 +93,9 @@
     },
     {
       "title": "【きょうから】昨年SNSで話題に!ガスト「博多もつ鍋やまや」監修もつ鍋が復活 北海道スープカレーなど“あったかグルメ”フェア開催 - オリコンニュース",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBXNkZpT3ZwWEIzakxuRGhEcnBOSm5KbVQ1WGpCSFNFdW15VWMwZFRuRlVuYldUUWcwOWNSMTV6MWozWEI0M1ZGYmdMOEpHRE1MZnJJR3BuX3NoZw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWUnE3ZnNKNUY3TG55Mnd0M2tjNmsxSUJfY1NFR29ZNmRNVkEwRFFpb0VkZzhDdXRmb3paNHczNy1rZ25CNVJ1SDIwTDBkYUd3STZyVWRHdWRaLWs?oc=5",
       "source": "オリコンニュース",
-      "published": "2026-12-02T16:08:17Z",
+      "published": "2026-12-02T17:47:17Z",
       "classification": "sns-article",
       "genre": "food",
       "prefecture": "北海道",
@@ -99,16 +109,6 @@
       "classification": "sns-article",
       "genre": "food",
       "prefecture": "北海道",
-      "city": ""
-    },
-    {
-      "title": "＜画像2 / 10＞インスタで話題！愛知の人気店が手掛ける、渾身のイチゴスイーツをご覧あれ!! - ウォーカープラス",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5TTVNKNXN6cU1TOWtZQjNydmsyYmpMWTNGZUdXdlk2Yk5Qc19qTmJRMlJjQXJxQ09tb0pBNUNNU3NDOTNrdE5iQmtUb3hDSnZqdlRKelBfY0xacjZlWjk4d2s5ZGNLYVAtUXQ4?oc=5",
-      "source": "ウォーカープラス",
-      "published": "2026-12-02T10:54:19Z",
-      "classification": "sns-article",
-      "genre": "sweets",
-      "prefecture": "愛知県",
       "city": ""
     },
     {
@@ -212,9 +212,9 @@
       "city": ""
     },
     {
-      "title": "SNSで話題！片手で食べられるファミマ「三角チーズケーキ」が濃厚♪ - 千葉テレビ放送",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1VcnFBWkR0NDJITDk0OUhFaFJSVURWMFlvcEtvRU5YZnk0VHpBcWc2MHJZZXp1cGhKU2RheHgwU1RneDZFMHYySU5SUF95WmMtb215WFE4eVk4Qnd4OG5J?oc=5",
-      "source": "千葉テレビ放送",
+      "title": "SNSで話題！片手で食べられるファミマ「三角チーズケーキ」が濃厚♪ - au Webポータル",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE92QlFWUE8yd0FlT0xQanBqbjhMdEhiMGJpSWRxRGRBbkxmaF9xMFdKbXIzVXVMUGFWQmdWT2d1WTZWR2haWUdUM2xtWVBoLTRodGRHcE1WTzB4UVFKcEFUVVV1OFNFaG9nZnVSVi1R?oc=5",
+      "source": "au Webポータル",
       "published": "2026-11-18T08:00:00Z",
       "classification": "sns-article",
       "genre": "sweets",
@@ -272,7 +272,7 @@
       "city": ""
     }
   ],
-  "feeds_succeeded": 3,
+  "feeds_succeeded": 4,
   "feeds_total": 4,
   "note": "公開ニュースRSSの見出しにSNSへの言及がある記事。SNS投稿数や店舗所在地は未検証。都道府県は見出しに明記された地域です。"
 }
