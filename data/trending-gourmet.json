@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T15:01:12+09:00",
+  "updated_at": "2026-12-18T14:31:59+09:00",
   "items": [
     {
       "title": "SNSで話題の「逆さまチーズケーキ」初心者でも手軽に作れておいしい - 高校生新聞",
@@ -28,6 +28,16 @@
       "published": "2026-12-15T21:40:00Z",
       "classification": "sns-article",
       "genre": "sweets",
+      "prefecture": "",
+      "city": ""
+    },
+    {
+      "title": "SNS民大騒ぎの\"ファミマの超バズ商品\"「おいおい！新作でとるがな！」「相変わらず何個でも食べられちまうよ…！」知らなきゃ損するグルメ！ - ヨムーノ",
+      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5CcnZvMElfX1pIMHNRbUUyT3dXRnBTcDY1YzhJdzZGaWExX1BWWTlSZzVTVEVhN2FrYzBJTGhtUEZmQ1lm?oc=5",
+      "source": "ヨムーノ",
+      "published": "2026-12-15T08:01:20Z",
+      "classification": "sns-article",
+      "genre": "food",
       "prefecture": "",
       "city": ""
     },
@@ -203,7 +213,7 @@
     },
     {
       "title": "【きょうから】昨年SNSで話題に!ガスト「博多もつ鍋やまや」監修もつ鍋が復活 北海道スープカレーなど“あったかグルメ”フェア開催 - オリコンニュース",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE01NllsdmFiRm9yc1cwRmZaMkJSLU0wTzBjM2ZtZ3FET3J0a0JzYmV2akhRUnFLdDNjbTBYOTJmVjJDRTBwZlhLbTBsZ1lxSWlVZFhXdVBJS1NKNWM?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB4OXlnQk1fZFc1UGc0a3RhUWFkZzU4eE84VjI0eV9hNXQ1YVlmd3lNQXpMWG9fMzE1LVlpVFhFR3U5S2Fic0hRd0RYSWtCblF0SkZMcmhR?oc=5",
       "source": "オリコンニュース",
       "published": "2026-12-03T08:00:00Z",
       "classification": "sns-article",
@@ -368,16 +378,6 @@
       "published": "2026-11-18T08:00:00Z",
       "classification": "sns-article",
       "genre": "sweets",
-      "prefecture": "",
-      "city": ""
-    },
-    {
-      "title": "「2名です」と伝えただけなのに...→飲食店店員の“グッとくる”対応とは?カレーが有名な飲食店 個人経営 ピースフルな出来事 照れくさそうに返してくれた 2本 - わたしとニュース【(火)-(金)ひる12時~生放送】 - SNSで話題 (ニュース) | 無料動画・見逃し配信を見るなら - ABEMA",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBlcnFnX3Bib25VV2dIS2ZEZDhmWnl6aW9nZk5kRWdCaHdnQ2V5S3lVVmxoUHdBeTd4NVQ0UUd5X1B5QldvajhlbHpybHpidUE2N0wzbGp0R0o?oc=5",
-      "source": "ABEMA",
-      "published": "2026-11-17T08:00:00Z",
-      "classification": "sns-article",
-      "genre": "food",
       "prefecture": "",
       "city": ""
     }
