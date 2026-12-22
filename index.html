@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#26324A">
-<title>ご当地グルメ検索 v7.19</title>
+<title>ご当地グルメ検索 v7.20</title>
 <style>
 :root {
   --bg:#F5EFE0; --card:#FFFCF4; --ink:#263652; --soft:#66728A;
@@ -107,8 +107,9 @@ button,input,select{font:inherit}
       <option value="">全国</option>
       <option>北海道</option><option>青森</option><option>岩手</option><option>宮城</option><option>秋田</option><option>山形</option><option>福島</option><option>茨城</option><option>栃木</option><option>群馬</option><option>埼玉</option><option>千葉</option><option>東京</option><option>神奈川</option><option>新潟</option><option>富山</option><option>石川</option><option>福井</option><option>山梨</option><option>長野</option><option>岐阜</option><option>静岡</option><option>愛知</option><option>三重</option><option>滋賀</option><option>京都</option><option>大阪</option><option>兵庫</option><option>奈良</option><option>和歌山</option><option>鳥取</option><option>島根</option><option>岡山</option><option>広島</option><option>山口</option><option>徳島</option><option>香川</option><option>愛媛</option><option>高知</option><option>福岡</option><option>佐賀</option><option>長崎</option><option>熊本</option><option>大分</option><option>宮崎</option><option>鹿児島</option><option>沖縄</option>
     </select>
-    <button class="ghost" id="locBtn">📍 現在地を使う</button>
+    <button class="ghost" id="locBtn">📍 現在地GPSを取得</button>
   </div>
+  <p class="city-note" id="locNote" role="status" aria-live="polite">GPSは押した時だけ取得します。位置情報を保存しません。</p>
   <div class="row city-row">
     <label for="city">市区町村</label>
     <select id="city" aria-describedby="cityNote" disabled>
@@ -131,6 +132,29 @@ button,input,select{font:inherit}
     <input id="placesKey" type="password" autocomplete="off" spellcheck="false" placeholder="APIキーを入力">
     <p>Maps JavaScript APIとPlaces API（New）を有効にし、このサイト向けに制限したキーを使用します。<a href="./usage.html#setup">設定手順</a> ／ <a href="./usage.html">利用条件・プライバシー</a></p>
   </details>
+</section>
+
+<section class="nearby-panel hidden" id="nearbyPanel">
+  <div class="nearby-title">📍 現在地周辺から探す</div>
+  <div class="nearby-note">GPS取得済み。料理を選択するか、検索窓に店名や料理を入力してください。距離順を指定する機能ではありません。</div>
+  <div class="nearby-grid">
+    <button class="nearby-main" id="nearbyCurrent">現在の条件でGoogleマップ検索（無料）</button>
+    <button class="nearby-main" id="nearbyAndroid">📍 地図アプリで現在の条件を検索（Android）</button>
+    <button data-nearby="all">🔥 周辺のおすすめグルメ</button>
+    <button data-nearby="famous">⭐ 有名店</button>
+    <button data-nearby="ramen">🍜 ラーメン</button>
+    <button data-nearby="tonkotsu">とんこつラーメン</button>
+    <button data-nearby="udon">うどん</button>
+    <button id="nearbyChahan" data-nearby="all" data-query="チャーハン">🍚 チャーハン</button>
+    <button id="nearbyCurry" data-nearby="all" data-query="カレー">🍛 カレー</button>
+    <button id="nearbyTeishoku" data-nearby="all" data-query="定食">🍱 定食</button>
+    <button id="nearbyCafe" data-nearby="all" data-query="カフェ">☕ カフェ</button>
+    <button data-nearby="seafood">🐟 海鮮</button>
+    <button id="nearbySushi" data-nearby="seafood" data-kind="寿司店">🍣 寿司</button>
+    <button data-nearby="meat" data-kind="焼肉店">🥩 焼肉</button>
+    <button data-nearby="roadstation">🛣️ 道の駅</button>
+  </div>
+  <p class="nearby-note">地図アプリが開かない場合はGoogleマップ検索をご利用ください。距離・営業・料理は地図や店舗情報で確認できます。</p>
 </section>
 
 <nav class="chips" id="chips">
@@ -174,20 +198,7 @@ button,input,select{font:inherit}
 <p class="search-hint">都道府県 → 市区町村 → カテゴリーの順で指定できます。料理の種類や駅名でさらに絞り込めます。</p>
 <div class="status" id="status">全国のグルメ情報を検索できます。</div>
 
-<section class="nearby-panel hidden" id="nearbyPanel">
-  <div class="nearby-title">📍 現在地周辺から探す</div>
-  <div class="nearby-note">位置情報を使って、周辺のおすすめグルメをGoogleマップで検索します。</div>
-  <div class="nearby-grid">
-    <button class="nearby-main" data-nearby="all">🔥 周辺のおすすめグルメ</button>
-    <button data-nearby="famous">⭐ 有名店</button>
-    <button data-nearby="ramen">🍜 ラーメン</button>
-    <button data-nearby="tonkotsu">とんこつラーメン</button>
-    <button data-nearby="udon">うどん</button>
-    <button data-nearby="seafood">🐟 海鮮</button>
-    <button data-nearby="meat" data-kind="焼肉店">🥩 焼肉</button>
-    <button data-nearby="roadstation">🛣️ 道の駅</button>
-  </div>
-</section>
+
 
 <section class="quick">
   <a href="./gifu-chahan/"><b>🍚 全国チャーハン帖</b><span>47都道府県・食べ歩き記録</span></a>
@@ -200,7 +211,7 @@ button,input,select{font:inherit}
 <main class="results" id="results"></main>
 
 <footer class="bottom">
-  <small>最後の検索語をこの端末に保存（保存可能な場合）</small>
+  <small>v7.20 ｜ 最後の検索語をこの端末に保存（保存可能な場合）</small>
 </footer>
 </div>
 
@@ -559,10 +570,28 @@ function setMode(mode, inferKind=true) {
 function esc(s='') {
   return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 }
+let locationRequestSeq=0;
 function clearLocation() {
+  locationRequestSeq++;
   STATE.coords = null;
-  document.getElementById('locBtn').textContent = '📍 現在地を使う';
+  const button=document.getElementById('locBtn');
+  button.textContent = '📍 現在地GPSを取得';
+  button.disabled=false;
+  document.getElementById('pref').disabled=false;
+  document.getElementById('locNote').textContent='GPSは押した時だけ取得します。位置情報を保存しません。';
   document.getElementById('nearbyPanel').classList.add('hidden');
+}
+function geoSearchUrl(){
+  if(!STATE.coords)return '';
+  const {lat,lng}=STATE.coords;
+  return 'geo:'+lat.toFixed(6)+','+lng.toFixed(6)+'?q='+encodeURIComponent(searchText());
+}
+function openCurrentNearby(android=false){
+  doSearch();
+  if(!STATE.coords){alert('先に「現在地GPSを取得」を押してください。');return;}
+  if(STATE.mode==='localchain'&&!selectedChain()){render();return;}
+  if(android){window.location.href=geoSearchUrl();return;}
+  window.open(mapsSearchUrl(),'_blank','noopener');
 }
 function mapsSearchUrl() {
   return nearbyMapsUrl(searchText());
@@ -573,12 +602,12 @@ function nearbyMapsUrl(term='飲食店') {
   const {lat,lng} = STATE.coords;
   return `https://www.google.com/maps/search/${q}/@${lat},${lng},14z`;
 }
-function openNearby(mode, kind) {
+function openNearby(mode, kind, query='') {
   if(!STATE.coords) {
-    alert('先に「現在地を使う」を押してください。');
+    alert('先に「現在地GPSを取得」を押してください。');
     return;
   }
-  document.getElementById('q').value = '';
+  document.getElementById('q').value = query;
   setMode(mode, false);
   if(MODES[STATE.mode].kinds?.some(([, value]) => value === kind)) {
     STATE.kind = kind;
@@ -764,61 +793,40 @@ document.querySelectorAll('[data-quick]').forEach(btn => btn.addEventListener('c
 }));
 
 document.getElementById('locBtn').addEventListener('click', () => {
-  if(STATE.mode === 'localchain' && !selectedChain()) { render(); return; }
-  if(STATE.coords) {
+  if(STATE.coords) {clearLocation();doSearch();return;}
+  const note=document.getElementById('locNote'),btn=document.getElementById('locBtn');
+  if(!navigator.geolocation) {note.textContent='この端末は位置情報に対応していません。地域を選択して検索してください。';return;}
+  const request=++locationRequestSeq;
+  btn.textContent='位置情報を取得中…';btn.disabled=true;
+  document.getElementById('pref').disabled=true;
+  document.getElementById('city').disabled=true;
+  function failure(err){
+    if(request!==locationRequestSeq)return;
     clearLocation();
-    doSearch();
-    return;
-  }
-  if(!navigator.geolocation) {
-    alert('この端末は位置情報に対応していません。'); return;
-  }
-  const mapWindow = STATE.resultMode === 'reviews' ? null : window.open('about:blank', '_blank');
-  const btn = document.getElementById('locBtn');
-  btn.textContent = '位置情報を取得中…';
-  btn.disabled = true;
-  document.getElementById('pref').disabled = true;
-  document.getElementById('city').disabled = true;
-  navigator.geolocation.getCurrentPosition(pos => {
-    STATE.coords = {lat:pos.coords.latitude,lng:pos.coords.longitude};
-    btn.disabled = false;
-    document.getElementById('pref').disabled = false;
     refreshCitySuggestions();
-    btn.textContent = '📍 現在地検索を解除';
+    const message=err?.code===1?'位置情報の利用を許可してください。':err?.code===3?'GPS取得がタイムアウトしました。もう一度試してください。':'現在地を取得できませんでした。位置情報の設定を確認してください。';
+    note.textContent=message;
+    alert(message);
+  }
+  navigator.geolocation.getCurrentPosition(pos=>{
+    if(request!==locationRequestSeq)return;
+    const {latitude:lat,longitude:lng,accuracy}=pos.coords;
+    if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180){failure({code:2});return}
+    STATE.coords={lat,lng};btn.disabled=false;document.getElementById('pref').disabled=false;
+    btn.textContent='📍 現在地検索を解除';
+    note.textContent='現在地取得済み。'+(Number.isFinite(accuracy)?'精度の目安：約'+Math.round(accuracy)+' m。':'')+'周辺の料理や店舗を選んで検索してください。';
     document.getElementById('nearbyPanel').classList.remove('hidden');
-    STATE.query = '';
-    document.getElementById('q').value = STATE.query;
-    STATE.pref = '';
-    STATE.city = '';
-    document.getElementById('pref').value = '';
-    document.getElementById('city').value = '';
-    refreshCitySuggestions();
-    saveLastQuery(STATE.query);
-    render();
-    if(STATE.resultMode === 'reviews') {
-      if(mapWindow) mapWindow.close();
-      searchByReviews();
-      return;
-    }
-    const url = mapsSearchUrl();
-    if(mapWindow) {
-      try { mapWindow.opener = null; } catch(e) {}
-      mapWindow.location.href = url;
-    } else {
-      window.location.href = url;
-    }
-  }, err => {
-    btn.disabled = false;
-    document.getElementById('pref').disabled = false;
-    refreshCitySuggestions();
-    btn.textContent = '📍 現在地を使う';
-    if(mapWindow) mapWindow.close();
-    alert('位置情報を取得できませんでした。ブラウザの位置情報許可を確認してください。');
-  }, {enableHighAccuracy:true, timeout:10000, maximumAge:60000});
+    STATE.query='';document.getElementById('q').value='';
+    STATE.pref='';STATE.city='';document.getElementById('pref').value='';document.getElementById('city').value='';
+    refreshCitySuggestions();refreshChains();saveLastQuery(STATE.query);render();
+    // Wait for an explicit search. No blank tab, automatic API call, or map jump.
+  },failure,{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 });
+document.getElementById('nearbyCurrent').addEventListener('click',()=>openCurrentNearby(false));
+document.getElementById('nearbyAndroid').addEventListener('click',()=>openCurrentNearby(true));
 
 document.querySelectorAll('[data-nearby]').forEach(btn => btn.addEventListener('click', () => {
-  openNearby(btn.dataset.nearby, btn.dataset.kind);
+  openNearby(btn.dataset.nearby, btn.dataset.kind, btn.dataset.query || '');
 }));
 
 document.getElementById('q').value = readLastQuery();

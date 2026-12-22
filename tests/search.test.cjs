@@ -492,6 +492,9 @@ test('geolocation retains the selected dish and clears the previous location', (
   assert.equal(p.ids.locBtn.disabled, false);
   assert.equal(p.ids.pref.value, '');
   assert.equal(p.ids.q.value, '');
+  assert.equal(p.opened.length, 0);
+  assert.equal(p.ids.nearbyPanel.classList.contains('hidden'), false);
+  p.ids.nearbyCurrent.fire('click');
   assert.equal(mapsText(p.opened[0].location.href), 'ステーキ店');
   assert.ok(p.opened[0].location.href.includes('@35.4,136.7,14z'));
   p.nearby('ramen');
@@ -510,7 +513,7 @@ test('location cancellation and location errors restore controls', () => {
   p.locationFail();
   assert.equal(p.ids.locBtn.disabled, false);
   assert.equal(p.ids.pref.disabled, false);
-  assert.equal(p.opened[0].closed, true);
+  assert.equal(p.opened.length, 0);
   assert.equal(p.run('STATE.coords'), null);
   assert.equal(p.alerts.length, 1);
   p.ids.locBtn.fire('click');
@@ -627,6 +630,8 @@ test('city selection and current-location search are mutually exclusive', () => 
   p.geolocate();
   assert.equal(p.ids.city.value, '');
   assert.equal(p.ids.city.disabled, true);
+  assert.equal(p.opened.length, 0);
+  p.ids.nearbyCurrent.fire('click');
   assert.equal(mapsText(p.opened[0].location.href), 'ラーメン店');
   p.pref('岐阜');
   p.city('岐阜市');
@@ -936,4 +941,21 @@ test('expanded specialist filters select only matching brands and preserve butto
   assert.ok(!p.ids.chain.innerHTML.includes('藤一番'),'suspended Yokkaichi branch is excluded');
   p.pref('徳島');p.familyKind('うどん');
   assert.ok(!p.ids.chain.innerHTML.includes('鳴門うどん'),'Oita brand is not Naruto city udon');
+});
+
+
+test('GPS prompts only after click, stays on the page, and provides Android and web map actions',()=>{
+ const p=page();p.ids.locBtn.fire('click');p.geolocate();assert.equal(p.context.window.location.href,'app');assert.equal(p.opened.length,0);assert.equal(p.ids.nearbyPanel.classList.contains('hidden'),false);
+ p.ids.nearbyChahan.fire('click');assert.equal(mapsText(p.opened.at(-1).location.href),'チャーハン');
+ p.ids.nearbySushi.fire('click');assert.equal(mapsText(p.opened.at(-1).location.href),'寿司店');
+ p.query('辛くない');p.mode('ramen');p.ids.nearbyAndroid.fire('click');assert.equal(decodeURIComponent(p.context.window.location.href),'geo:35.400000,136.700000?q=辛くない ラーメン店');
+ p.ids.locBtn.fire('click');assert.equal(p.run('STATE.coords'),null);assert.equal(p.ids.nearbyPanel.classList.contains('hidden'),true);assert.ok(![...p.saved.values()].some(x=>x.includes('35.4')));
+});
+
+test('late location callback after changing region cannot replace manual selection',()=>{
+ const p=page();p.ids.locBtn.fire('click');p.pref('岐阜');p.geolocate();assert.equal(p.run('STATE.coords'),null);assert.equal(p.ids.pref.value,'岐阜');assert.equal(p.ids.nearbyPanel.classList.contains('hidden'),true);
+});
+
+test('GPS acquisition never auto-calls the paid review mode',()=>{
+ const p=page();const requests=connectMockPlaces(p,()=>({places:[]}));p.display('reviews');p.ids.locBtn.fire('click');p.geolocate();assert.equal(requests.length,0);assert.equal(p.opened.length,0);
 });
